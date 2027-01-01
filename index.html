@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="THE POETRY WORLD - A global home for poetry, spoken word and creative voices.">
+<title>THE POETRY WORLD</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f7;color:#111;font-family:Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #ddd;padding:17px 18px;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:900;letter-spacing:-1px}
+.tagline{font-size:11px;color:#777;margin-top:5px}
+nav{display:flex;gap:22px;overflow-x:auto;background:#fff;padding:14px 18px;border-bottom:1px solid #ddd;position:sticky;top:65px;z-index:4}
+nav a{color:#555;text-decoration:none;font-size:13px;white-space:nowrap;font-weight:bold}
+nav a.active{color:#111;border-bottom:3px solid #111;padding-bottom:12px}
+main{max-width:760px;margin:auto;padding:20px 15px 90px}
+.hero{background:#111;color:white;padding:30px 22px;border-radius:12px}
+.hero h1{font-size:32px;line-height:1.15;margin:0 0 12px}
+.hero p{color:#ccc;font-size:14px;line-height:1.6}
+.btn{display:inline-block;background:#fff;color:#111;padding:12px 18px;text-decoration:none;font-weight:bold;border-radius:5px;font-size:13px}
+.section-title{font-size:20px;font-weight:800;margin:28px 0 15px}
+.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:white}
+.post{background:white;border:1px solid #e7e7e7;border-radius:9px;padding:19px;margin-bottom:13px}
+.post h3{font-size:19px;margin:0 0 9px}
+.post p{font-size:14px;line-height:1.65;color:#555}
+.post a{color:#111;font-weight:bold;text-decoration:none}
+.category{font-size:10px;font-weight:bold;color:#777;text-transform:uppercase;letter-spacing:1px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;padding:19px;border:1px solid #ddd;border-radius:9px;text-decoration:none;color:#111}
+.tile strong{display:block;margin-bottom:8px}
+.tile small{color:#777;line-height:1.5}
+footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px solid #ddd}
+#status{color:#777;font-size:13px;margin:12px 0}
+@media(min-width:650px){.hero h1{font-size:43px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">THE POETRY WORLD.</div>
+<div class="tagline">WORDS THAT SPEAK. VOICES THAT MATTER.</div>
+</header>
+
+<nav>
+<a href="#home" class="active">HOME</a>
+<a href="#discover">DISCOVER</a>
+<a href="#publish">PUBLISH</a>
+<a href="#store">STORE</a>
+<a href="#support">SUPPORT</a>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+<div class="category">A GLOBAL HOME FOR CREATIVITY</div>
+<h1>Where Words Become A World.</h1>
+<p>Discover poetry, spoken word, creative writing and voices that inspire change. Read. Create. Connect. Be heard.</p>
+<a class="btn" href="#discover">EXPLORE POETRY →</a>
+</section>
+
+<section id="discover">
+<div class="section-title">Discover Poetry</div>
+<input class="search" id="search" placeholder="Search poems and writers..." oninput="filterPosts()">
+<div id="status">Loading latest poetry...</div>
+<div id="posts"></div>
+</section>
+
+<section id="publish">
+<div class="section-title">Share Your Voice</div>
+<div class="post">
+<h3>Your words deserve an audience.</h3>
+<p>Are you a poet or creative writer? Join our growing creative community.</p>
+<a href="https://thepoetryworldmw.wordpress.com/contact/">SUBMIT YOUR WORK →</a>
+</div>
+</section>
+
+<section id="store">
+<div class="section-title">Explore Our World</div>
+<div class="tiles">
+<a class="tile" href="https://thepoetryworldmw.wordpress.com/">
+<strong>Digital Poetry</strong>
+<small>Explore creative publications.</small>
+</a>
+<a class="tile" href="https://thepoetryworldmw.wordpress.com/">
+<strong>Premium</strong>
+<small>Discover exclusive opportunities.</small>
+</a>
+<a class="tile" href="https://thepoetryworldmw.wordpress.com/">
+<strong>Advertising</strong>
+<small>Partner with our platform.</small>
+</a>
+<a class="tile" href="https://thepoetryworldmw.wordpress.com/">
+<strong>Community</strong>
+<small>Discover creative voices.</small>
+</a>
+</div>
+</section>
+
+<section id="support">
+<div class="section-title">Support The Poetry World</div>
+<div class="post">
+<h3>Help creativity reach further.</h3>
+<p>Support poetry, writers and the growth of independent creative voices.</p>
+<a href="https://thepoetryworldmw.wordpress.com/contact/">CONTACT US →</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>THE POETRY WORLD</strong>
+<p>Words. Voices. Creativity.</p>
+© 2027 THE POETRY WORLD. All rights reserved.
+</footer>
+
+<script>
+const API="https://thepoetryworldmw.wordpress.com/wp-json/wp/v2/posts?per_page=15&_embed";
+
+let allPosts=[];
+
+function filterPosts(){
+const q=document.getElementById("search").value.toLowerCase();
+showPosts(allPosts.filter(p=>
+(p.title.rendered+" "+p.excerpt.rendered).toLowerCase().includes(q)
+));
+}
+
+function showPosts(posts){
+const box=document.getElementById("posts");
+if(!posts.length){
+box.innerHTML="<div class='post'>No matching poetry found.</div>";
+return;
+}
+box.innerHTML=posts.map(p=>`
+<article class="post">
+<div class="category">POETRY & CREATIVE WRITING</div>
+<h3>${p.title.rendered}</h3>
+<p>${p.excerpt.rendered.replace(/<[^>]*>/g,"").slice(0,190)}...</p>
+<a href="${p.link}" target="_blank" rel="noopener">READ MORE →</a>
+</article>`).join("");
+}
+
+fetch(API)
+.then(r=>r.json())
+.then(posts=>{
+allPosts=posts;
+showPosts(posts);
+document.getElementById("status").textContent="Latest publications";
+})
+.catch(()=>{
+document.getElementById("status").textContent="Visit our main website to explore publications.";
+});
+
+document.querySelectorAll("nav a").forEach(a=>{
+a.addEventListener("click",()=>{
+document.querySelectorAll("nav a").forEach(x=>x.classList.remove("active"));
+a.classList.add("active");
+});
+});
+</script>
+
+</body>
+</html>
