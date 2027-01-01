@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "THE POETRY WORLD",
+  "short_name": "Poetry World",
+  "description": "A global home for poetry, spoken word and creative voices.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7f7",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
