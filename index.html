@@ -166,5 +166,16 @@ a.classList.add("active");
 });
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Poetry World offline support activated"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
+
 </body>
 </html>
